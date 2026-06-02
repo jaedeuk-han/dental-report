@@ -121,6 +121,21 @@ body{font-family:-apple-system,'Pretendard','Apple SD Gothic Neo',sans-serif;bac
 .cl-badge{font-size:10px;padding:2px 8px;border-radius:12px;font-weight:600}
 .cl-badge-route{background:#eff6ff;color:#2563eb}
 .cl-badge-staff{background:#f0fdf4;color:#16a34a}
+/* 치과 선택 화면 (슈퍼 어드민 로그인 후) */
+#clinicSelectorPage{display:none;min-height:100vh;align-items:center;justify-content:center;background:linear-gradient(135deg,#e8f8f5 0%,#f0faf8 50%,#e8f4f8 100%);flex-direction:column;padding:20px}
+.clinic-selector-box{background:#fff;border:1px solid #b2e0d8;border-radius:16px;padding:40px 36px;max-width:480px;width:100%;box-shadow:0 8px 32px rgba(32,178,154,0.12),0 2px 8px rgba(0,0,0,0.06)}
+.clinic-selector-title{font-size:18px;font-weight:600;text-align:center;margin-bottom:6px;color:#1a1a1a;letter-spacing:0.04em}
+.clinic-selector-sub{font-size:12px;color:#7a9e9a;text-align:center;margin-bottom:24px;letter-spacing:0.05em}
+.clinic-selector-user{font-size:11px;color:#a0b8b5;text-align:center;margin-top:18px}
+#clinic-selector-list{display:flex;flex-direction:column;gap:10px}
+.clinic-card{background:#fafffe;border:1.5px solid #c8e6e0;border-radius:10px;padding:16px 18px;text-align:left;cursor:pointer;transition:all .15s;font-family:inherit;display:block;width:100%}
+.clinic-card:hover{border-color:#20b2aa;background:#f0fdfb;transform:translateY(-1px)}
+.clinic-card-name{font-size:15px;font-weight:600;color:#1a1a1a;margin-bottom:3px}
+.clinic-card-desc{font-size:12px;color:#6b6b6b}
+/* 슈퍼 어드민 치과 전환 드롭다운 */
+.clinic-switcher{font-size:12px;padding:5px 10px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface);color:var(--text-primary);cursor:pointer;font-family:inherit;margin-right:4px}
+.clinic-switcher:hover{border-color:var(--accent);color:var(--accent)}
+.super-badge{display:inline-block;font-size:10px;padding:2px 6px;border-radius:4px;background:#fef3c7;color:#92400e;font-weight:600;margin-left:6px;letter-spacing:0.02em}
 .cl-badge-date{background:var(--bg);color:var(--text-muted)}
 .cl-memo{font-size:13px;color:var(--text-primary);line-height:1.6}
 .cl-done-btn{padding:5px 14px;font-size:11px;font-weight:600;border:1.5px solid #20b2aa;border-radius:6px;background:#fff;color:#20b2aa;cursor:pointer;white-space:nowrap;transition:all .15s;flex-shrink:0}
@@ -132,12 +147,9 @@ body{font-family:-apple-system,'Pretendard','Apple SD Gothic Neo',sans-serif;bac
 
 <div id="loginPage">
   <div class="login-box">
-    <div class="login-logo-wrap">
-      <img src="data:image/jpeg;base64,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" alt="안녕하세요치과의원">
-    </div>
     <hr class="login-divider">
     <div class="login-title">HELLO REPORT</div>
-    <div class="login-sub">안녕하세요치과의원 데이터 분석</div>
+    <div class="login-sub">치과 데이터 분석 플랫폼</div>
     <div class="form-group">
       <label class="form-label">아이디</label>
       <input class="form-input" id="loginId" type="text" placeholder="아이디 입력" autocomplete="username">
@@ -148,14 +160,24 @@ body{font-family:-apple-system,'Pretendard','Apple SD Gothic Neo',sans-serif;bac
     </div>
     <button class="login-btn" onclick="doLogin()">로그인</button>
     <div class="login-error" id="loginError">아이디 또는 비밀번호가 올바르지 않습니다.</div>
-    <div class="login-footer">안녕하세요치과의원 · 내부 전용</div>
+    <div class="login-footer">내부 전용</div>
+  </div>
+</div>
+
+<div id="clinicSelectorPage">
+  <div class="clinic-selector-box">
+    <div class="clinic-selector-title">치과 선택</div>
+    <div class="clinic-selector-sub">SUPER ADMIN MODE</div>
+    <div id="clinic-selector-list"></div>
+    <div class="clinic-selector-user" id="clinicSelectorUser"></div>
   </div>
 </div>
 
 <div id="appPage">
   <div class="topbar">
-    <div class="topbar-brand">안녕하세요치과 <span>Analytics</span></div>
+    <div class="topbar-brand" id="topbarBrand">안녕하세요치과 <span>Analytics</span></div>
     <div class="topbar-right">
+      <select class="clinic-switcher" id="clinicSwitcher" onchange="switchClinic(this.value)" style="display:none"></select>
       <span class="topbar-user" id="userLabel"></span>
       <button class="btn-sm" onclick="doLogout()">로그아웃</button>
     </div>
@@ -251,7 +273,7 @@ body{font-family:-apple-system,'Pretendard','Apple SD Gothic Neo',sans-serif;bac
           </div>
           <div class="chart-card" id="monthly-dow-card" style="grid-column:1/-1">
             <div class="chart-title">요일별 평균 접수환자수 <span class="data-tag">실제 데이터</span></div>
-            <div class="chart-sub">진료시간 반영: 월·화·수·금 7.5h, 목 11h, 토·일 4h</div>
+            <div class="chart-sub" id="dow-subtitle">진료시간 반영: 월·화·수·금 7.5h, 목 11h, 토·일 4h</div>
             <div style="position:relative;height:180px"><canvas id="monthlyDowChart" role="img"></canvas></div>
           </div>
         </div>
@@ -483,11 +505,7 @@ body{font-family:-apple-system,'Pretendard','Apple SD Gothic Neo',sans-serif;bac
         <!-- 1행: 담당자 -->
         <div style="margin-bottom:14px">
           <div class="form-label" style="margin-bottom:8px">담당자</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="cl-select-btn" data-group="staff" data-val="김경주" onclick="clSelect(this)">김경주</button>
-            <button class="cl-select-btn" data-group="staff" data-val="양윤주" onclick="clSelect(this)">양윤주</button>
-            <button class="cl-select-btn" data-group="staff" data-val="최진희" onclick="clSelect(this)">최진희</button>
-          </div>
+          <div id="cl-staff-btns" style="display:flex;gap:8px;flex-wrap:wrap"></div>
         </div>
 
         <!-- 2행: 차트번호 + 환자명 -->
@@ -535,137 +553,348 @@ body{font-family:-apple-system,'Pretendard','Apple SD Gothic Neo',sans-serif;bac
 </div>
 
 <script>
-// ══════════════════════════════════════
-// STORAGE LAYER ← 서버 전환 시 이 블록만 교체
-// ══════════════════════════════════════
-const STORE_KEY='dental_v2';
-const GAS_URL='https://script.google.com/macros/s/AKfycby_qipWwesX_kPCjv2R5GbA1GvIp7lV8yTKwoQMAGhq4C1mxL17JFsj2OSBBMCnKUCp/exec';
+// =====================================================
+// MULTI-TENANT CLINIC CONFIG
+// 치과별 고유 정보 (이름, 운영시간, 채널 룰, 활성 탭, 백엔드)
+// 새 치과 추가 = 이 객체에 새 키 + 백엔드(시트+GAS) 별도 생성
+// =====================================================
+const CLINICS = {
+  hellodent: {
+    id: 'hellodent',
+    name: '안녕하세요치과의원',
+    shortName: '안녕하세요치과',
+    pageTitle: 'Hello Report',
+    storeKey: 'dental_hellodent_v2',
+    backend: {
+      type: 'gas',
+      url: 'https://script.google.com/macros/s/AKfycby_qipWwesX_kPCjv2R5GbA1GvIp7lV8yTKwoQMAGhq4C1mxL17JFsj2OSBBMCnKUCp/exec'
+    },
+    // 0:일 1:월 2:화 3:수 4:목 5:금 6:토 (점심 제외)
+    operatingHours: {1:7.5, 2:7.5, 3:7.5, 4:11, 5:7.5, 6:4, 0:4},
+    operatingHoursLabel: '월·화·수·금 7.5h, 목 11h, 토·일 4h',
+    routeMergeRules: [
+      { test: function(r){ return r.indexOf('제휴_')===0 || r.indexOf('제휴-')===0; }, replaceWith: '제휴' }
+    ],
+    enabledTabs: { upload:true, monthly:true, quarterly:true, implant:true, route:true, yoy:true, cliniclog:true, carelog:true },
+    careLogStaff: ['김경주','양윤주','최진희'],
+    careLogRoutes: ['인터넷검색','블로그','SNS','유튜브','지인소개','제휴','재진','기타'],
+  },
+  seoulclassic: {
+    id: 'seoulclassic',
+    name: '서울클래식치과',
+    shortName: '서울클래식치과',
+    pageTitle: '서울클래식 Report',
+    storeKey: 'dental_seoulclassic_v2',
+    backend: {
+      type: 'gas',
+      url: 'https://script.google.com/macros/s/AKfycbxUzGRMPUh0Df-5lWtPf9K00IIR2PpDAh6IPimWOojuU4AZmAw-HJd8hnLJX_V8tfXDJQ/exec'
+    },
+    operatingHours: {1:8, 2:10, 3:8, 4:10, 5:8, 6:4.5, 0:0},
+    operatingHoursLabel: '월·수·금 8h, 화·목 10h, 토 4.5h (점심 제외)',
+    routeMergeRules: [],
+    enabledTabs: { upload:true, monthly:true, quarterly:true, implant:true, route:true, yoy:true, cliniclog:false, carelog:false },
+    careLogStaff: [],
+    careLogRoutes: [],
+  },
+};
 
+// =====================================================
+// ACCOUNTS
+// =====================================================
+const SUPER_ADMIN_ACCOUNTS = {
+  'admin': { pw:'smile2104!', name:'관리자' }
+};
+
+const CLINIC_ACCOUNTS = {
+  hellodent: {
+    'chaeminho':   { pw:'730101', role:'viewer', name:'채민호' },
+    'guest':       { pw:'hello',  role:'viewer', name:'Guest' },
+    'kimkyungjoo': { pw:'941116', role:'staff',  name:'김경주' },
+    'yangyunju':   { pw:'940322', role:'staff',  name:'양윤주' },
+    'choijinhee':  { pw:'891207', role:'staff',  name:'최진희' },
+    'kimsangyeol': { pw:'790911', role:'staff',  name:'김상열' },
+  },
+  seoulclassic: {
+    'admin1': { pw:'admin1', role:'admin', name:'관리자' }
+  }
+};
+// role:
+//  super  -> all clinics, switch, full delete
+//  admin  -> own clinic full access
+//  staff  -> own clinic CARE/CLINIC LOG + view
+//  viewer -> own clinic view only
+
+// =====================================================
+// STATE
+// =====================================================
+let activeClinicId = null;
+let me = null;
+let meRole = null;
+let meName = null;
+let isSuper = false;
+
+function getActiveClinic(){
+  return activeClinicId ? CLINICS[activeClinicId] : null;
+}
+
+// =====================================================
+// STORAGE LAYER (Supabase 전환 시 이 블록만 교체)
+// =====================================================
 async function gasPost(body){
+  const clinic = getActiveClinic();
+  if(!clinic || !clinic.backend.url) return {ok:false};
   try{
-    const res=await fetch(GAS_URL,{
-      method:'POST',
-      body:JSON.stringify(body)
-    });
-    const json=await res.json();
-    return json;
-  }catch(e){return {ok:false};}
+    const res = await fetch(clinic.backend.url, { method:'POST', body:JSON.stringify(body) });
+    return await res.json();
+  }catch(e){ return {ok:false}; }
 }
 
 async function storeSave(data){
+  const clinic = getActiveClinic();
+  if(!clinic) return false;
   try{
-    const result=await gasPost({action:'save',payload:data});
-    try{localStorage.setItem(STORE_KEY,JSON.stringify(data));}catch(e){}
-    return result&&result.ok;
+    const result = await gasPost({action:'save', payload:data});
+    try{ localStorage.setItem(clinic.storeKey, JSON.stringify(data)); }catch(e){}
+    return result && result.ok;
   }catch(e){
-    try{localStorage.setItem(STORE_KEY,JSON.stringify(data));return true;}catch(e2){alert('저장 실패');return false;}
+    try{ localStorage.setItem(clinic.storeKey, JSON.stringify(data)); return true; }
+    catch(e2){ alert('저장 실패'); return false; }
   }
-}
-async function storeLoad(){
-  try{
-    const json=await gasPost({action:'load'});
-    if(json&&json.ok&&json.payload!=null){
-      let data=json.payload;
-      while(typeof data==='string') data=JSON.parse(data);
-      try{localStorage.setItem(STORE_KEY,JSON.stringify(data));}catch(e){}
-      return data;
-    }
-    const local=localStorage.getItem(STORE_KEY);
-    return local?JSON.parse(local):null;
-  }catch(e){
-    try{const r=localStorage.getItem(STORE_KEY);return r?JSON.parse(r):null;}catch(e2){return null;}
-  }
-}
-async function storeClear(){
-  try{await gasPost({action:'save',payload:{}});}catch(e){}
-  localStorage.removeItem(STORE_KEY);
 }
 
-// ══════════════════════════════════════
-// DB 구조
+async function storeLoad(){
+  const clinic = getActiveClinic();
+  if(!clinic) return null;
+  try{
+    const json = await gasPost({action:'load'});
+    if(json && json.ok){
+      // GAS reachable - trust response
+      if(json.payload == null){
+        // Authoritative empty: clear stale local cache, return null
+        try{ localStorage.removeItem(clinic.storeKey); }catch(e){}
+        return null;
+      }
+      let data = json.payload;
+      while(typeof data === 'string') data = JSON.parse(data);
+      try{ localStorage.setItem(clinic.storeKey, JSON.stringify(data)); }catch(e){}
+      return data;
+    }
+    // GAS unreachable/error - fall back to local cache
+    const local = localStorage.getItem(clinic.storeKey);
+    return local ? JSON.parse(local) : null;
+  }catch(e){
+    try{ const r = localStorage.getItem(clinic.storeKey); return r ? JSON.parse(r) : null; }
+    catch(e2){ return null; }
+  }
+}
+
+async function storeClear(){
+  const clinic = getActiveClinic();
+  if(!clinic) return;
+  try{ await gasPost({action:'save', payload:{}}); }catch(e){}
+  localStorage.removeItem(clinic.storeKey);
+}
+
+// =====================================================
+// DB
 // db.revenue    { 'YYYY-MM': [{date,dow,총진료비,비급여,총수납액},...] }
 // db.route      { 'YYYY-MM' or 'YYYY-MM~YYYY-MM': [{경로,...}] }
 // db.implant    { 'YYYY-MM' or range: {brands,total수술,total개수,ops} }
 // db.dailyPat   { 'YYYY-MM': [{label,신환수,접수환자수},...] }
 // db.monthlyPat { 'YYYY-MM': {month,진료일수,신환수,접수환자수,일평균접수,...} }
-// ══════════════════════════════════════
-let db={revenue:{},route:{},implant:{},dailyPat:{},monthlyPat:{}};
+// =====================================================
+let db = {revenue:{},route:{},implant:{},dailyPat:{},monthlyPat:{}};
 
-// ── AUTH ──
-const CREDS={
-  // 관리자
-  'admin':       {pw:'smile2104!', role:'admin',   name:'관리자'},
-  // 원장님 (뷰어)
-  'chaeminho':   {pw:'730101',     role:'viewer',  name:'채민호'},
-  // 데모 계정 (순수 뷰어)
-  'guest':       {pw:'hello',      role:'viewer',  name:'Guest'},
-  // 직원 (CARE LOG + CLINIC LOG 등록/조회 + 분석 조회)
-  'kimkyungjoo': {pw:'941116',     role:'staff',   name:'김경주'},
-  'yangyunju':   {pw:'940322',     role:'staff',   name:'양윤주'},
-  'choijinhee':  {pw:'891207',     role:'staff',   name:'최진희'},
-  'kimsangyeol': {pw:'790911',     role:'staff',   name:'김상열'},
-};
-// role 정리:
-// admin    → 전체 (데이터 관리 + 모든 로그 등록/조회 + 분석)
-// staff    → CLINIC LOG + CARE LOG 등록/조회 + 분석 조회 (데이터 관리 없음)
-// viewer   → 조회 전용 (로그 입력 불가)
-
-let me=null;let meRole=null;let meName=null;
+// =====================================================
+// AUTH & UI APPLY
+// =====================================================
 function doLogin(){
-  const id=document.getElementById('loginId').value.trim();
-  const pw=document.getElementById('loginPw').value;
-  const cred=CREDS[id];
-  if(cred&&cred.pw===pw){
-    me=id;meRole=cred.role;meName=cred.name;
-    document.getElementById('loginPage').style.display='none';
-    document.getElementById('appPage').style.display='flex';
-    document.getElementById('userLabel').textContent=meName+(meRole==='admin'?' (관리자)':'');
-    // 날짜 기본값 오늘
-    const todayStr=new Date().toISOString().split('T')[0];
-    if(document.getElementById('cll-date'))document.getElementById('cll-date').value=todayStr;
-    // 데이터 관리 탭: 관리자만
-    const uploadTab=document.querySelector('.nav-tab[onclick*="upload"]');
-    if(uploadTab)uploadTab.style.display=meRole==='admin'?'':'none';
-    // CLINIC LOG 등록 폼: admin + staff
-    const cllForm=document.getElementById('cll-form-wrap');
-    if(cllForm)cllForm.style.display=(meRole==='admin'||meRole==='staff')?'block':'none';
-    // CARE LOG 입력 폼: admin + staff (viewer는 숨김)
-    const clForm=document.getElementById('cl-form-wrap');
-    if(clForm)clForm.style.display=(meRole==='viewer')?'none':'block';
-    // 데이터 로드 (모든 사용자)
-    storeLoad().then(saved=>{if(saved){db=saved;refreshAll();}});
-    // 시작 화면: admin은 데이터 관리, 나머지는 기간별 분석
-    if(meRole==='admin'){
-      renderStorageBoard();
-    } else {
-      const monthlyTab=document.querySelector('.nav-tab[onclick*="monthly"]');
-      if(monthlyTab)monthlyTab.click();
+  const id = document.getElementById('loginId').value.trim();
+  const pw = document.getElementById('loginPw').value;
+
+  // Super admin
+  const superCred = SUPER_ADMIN_ACCOUNTS[id];
+  if(superCred && superCred.pw === pw){
+    me = id; meName = superCred.name; meRole = 'super'; isSuper = true;
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('loginError').style.display = 'none';
+    showClinicSelector();
+    return;
+  }
+
+  // Clinic-specific accounts
+  for(const cid of Object.keys(CLINIC_ACCOUNTS)){
+    const cred = CLINIC_ACCOUNTS[cid][id];
+    if(cred && cred.pw === pw){
+      me = id; meName = cred.name; meRole = cred.role; isSuper = false;
+      activeClinicId = cid;
+      document.getElementById('loginPage').style.display = 'none';
+      document.getElementById('loginError').style.display = 'none';
+      enterApp();
+      return;
     }
-    // staff CARE LOG 담당자 자동 선택 (김상열은 제외 - clinic 담당)
-    if(meRole==='staff'&&['김경주','양윤주','최진희'].includes(meName)){
-      setTimeout(()=>{
-        document.querySelectorAll('.cl-select-btn[data-group="staff"]').forEach(b=>{
-          if(b.dataset.val===meName){b.click();}
-        });
-      },300);
-    }
-  }else{
-    document.getElementById('loginError').style.display='block';
+  }
+
+  document.getElementById('loginError').style.display = 'block';
+}
+document.getElementById('loginPw').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+
+function showClinicSelector(){
+  const page = document.getElementById('clinicSelectorPage');
+  page.style.display = 'flex';
+  const list = document.getElementById('clinic-selector-list');
+  list.innerHTML = Object.values(CLINICS).map(c =>
+    '<button class="clinic-card" onclick="selectClinic(\''+c.id+'\')">'+
+      '<div class="clinic-card-name">'+c.shortName+'</div>'+
+      '<div class="clinic-card-desc">'+c.name+'</div>'+
+    '</button>'
+  ).join('');
+  document.getElementById('clinicSelectorUser').textContent = meName + ' 로그인 (슈퍼)';
+}
+
+function selectClinic(id){
+  activeClinicId = id;
+  document.getElementById('clinicSelectorPage').style.display = 'none';
+  enterApp();
+}
+
+async function switchClinic(id){
+  if(id === activeClinicId) return;
+  activeClinicId = id;
+  db = {revenue:{},route:{},implant:{},dailyPat:{},monthlyPat:{}};
+  clearAllVisuals();  // 이전 치과 차트/상태 완전 제거
+  // Reset filter state to prevent stale values from previous clinic
+  if(typeof selMonth !== 'undefined') selMonth = 'all';
+  // Reset CARE LOG selections + route button cache
+  if(typeof clSelections !== 'undefined') clSelections = {staff:null, route:null};
+  const rb = document.getElementById('cl-route-btns');
+  if(rb){ rb.innerHTML = ''; delete rb.dataset.built; }
+  applyClinicConfig();
+  const saved = await storeLoad();
+  if(saved) db = saved;
+  // Reset year selector
+  const years = getAvailableYears();
+  if(years.length > 0) selYear = years[0];
+  refreshAll();
+  // Re-render storage board if on upload tab
+  if(document.getElementById('page-upload') && document.getElementById('page-upload').classList.contains('active')){
+    renderStorageBoard();
   }
 }
-document.getElementById('loginPw').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+
+function enterApp(){
+  document.getElementById('appPage').style.display = 'flex';
+  clearAllVisuals();  // 이전 세션 차트/상태 완전 제거
+  applyClinicConfig();
+  document.getElementById('userLabel').textContent = meName + (isSuper ? ' (슈퍼)' : (meRole==='admin' ? ' (관리자)' : ''));
+  // 날짜 기본값
+  const todayStr = new Date().toISOString().split('T')[0];
+  if(document.getElementById('cll-date')) document.getElementById('cll-date').value = todayStr;
+  // 시작 화면 결정 (탭만 — 데이터 의존 X)
+  const canUpload = isSuper || meRole === 'admin';
+  if(!canUpload){
+    const monthlyTab = document.querySelector('.nav-tab[onclick*="monthly"]');
+    if(monthlyTab) monthlyTab.click();
+  }
+  // 데이터 로드 후 화면 그리기 (race condition 방지)
+  storeLoad().then(saved => {
+    if(saved) db = saved;
+    refreshAll();  // 항상 호출 — 데이터 없어도 empty 상태로 렌더
+    if(canUpload) renderStorageBoard();
+  });
+  // staff CARE LOG 담당자 자동 선택
+  const clinic = getActiveClinic();
+  if(meRole === 'staff' && clinic && clinic.careLogStaff.indexOf(meName) >= 0){
+    setTimeout(() => {
+      document.querySelectorAll('.cl-select-btn[data-group="staff"]').forEach(b => {
+        if(b.dataset.val === meName) b.click();
+      });
+    }, 300);
+  }
+}
+
+function applyClinicConfig(){
+  const clinic = getActiveClinic();
+  if(!clinic) return;
+  // Title
+  document.title = clinic.pageTitle;
+  // Topbar brand
+  const brand = document.getElementById('topbarBrand');
+  if(brand) brand.innerHTML = clinic.shortName + ' <span>Analytics</span>';
+  // Tab visibility (enabledTabs)
+  const tabs = clinic.enabledTabs;
+  const tabNames = ['upload','monthly','quarterly','implant','route','yoy','cliniclog','carelog'];
+  tabNames.forEach(tabName => {
+    const tab = document.querySelector('.nav-tab[onclick*="'+tabName+'"]');
+    if(tab) tab.style.display = tabs[tabName] ? '' : 'none';
+  });
+  // Upload tab also requires admin/super role
+  const canUpload = isSuper || meRole === 'admin';
+  const uploadTab = document.querySelector('.nav-tab[onclick*="upload"]');
+  if(uploadTab) uploadTab.style.display = (tabs.upload && canUpload) ? '' : 'none';
+  // CLINIC LOG form (admin + staff + super, only if tab enabled)
+  const cllForm = document.getElementById('cll-form-wrap');
+  if(cllForm){
+    const canLogClinic = isSuper || meRole === 'admin' || meRole === 'staff';
+    cllForm.style.display = (tabs.cliniclog && canLogClinic) ? 'block' : 'none';
+  }
+  // CARE LOG form (not viewer, only if tab enabled)
+  const clForm = document.getElementById('cl-form-wrap');
+  if(clForm){
+    const canLogCare = meRole !== 'viewer';
+    clForm.style.display = (tabs.carelog && canLogCare) ? 'block' : 'none';
+  }
+  // CARE LOG staff buttons (dynamic)
+  const staffWrap = document.getElementById('cl-staff-btns');
+  if(staffWrap){
+    staffWrap.innerHTML = clinic.careLogStaff.map(s =>
+      '<button class="cl-select-btn" data-group="staff" data-val="'+s+'" onclick="clSelect(this)">'+s+'</button>'
+    ).join('');
+  }
+  // 전체 삭제 button: super only
+  const clearBtn = document.getElementById('clearAllBtn');
+  if(clearBtn) clearBtn.style.display = isSuper ? '' : 'none';
+  // Clinic switcher: super only
+  const switcher = document.getElementById('clinicSwitcher');
+  if(switcher){
+    if(isSuper){
+      switcher.innerHTML = Object.values(CLINICS).map(c =>
+        '<option value="'+c.id+'">'+c.shortName+'</option>'
+      ).join('');
+      switcher.value = clinic.id;
+      switcher.style.display = '';
+    } else {
+      switcher.style.display = 'none';
+    }
+  }
+  // Monthly DOW chart subtitle
+  const dowSubtitle = document.getElementById('dow-subtitle');
+  if(dowSubtitle) dowSubtitle.textContent = '진료시간 반영: ' + clinic.operatingHoursLabel;
+  // If currently-active tab is now hidden, jump to first visible
+  const activeTab = document.querySelector('.nav-tab.active');
+  if(activeTab && activeTab.style.display === 'none'){
+    const firstVisible = Array.from(document.querySelectorAll('.nav-tab')).find(t => t.style.display !== 'none');
+    if(firstVisible) firstVisible.click();
+  }
+}
+
 function doLogout(){
-  me=null;meRole=null;
-  document.getElementById('appPage').style.display='none';
-  document.getElementById('loginPage').style.display='flex';
-  document.getElementById('loginId').value='';
-  document.getElementById('loginPw').value='';
+  me = null; meRole = null; meName = null; activeClinicId = null; isSuper = false;
+  db = {revenue:{},route:{},implant:{},dailyPat:{},monthlyPat:{}};
+  clearAllVisuals();  // 차트/상태 완전 제거 (다음 로그인 누수 방지)
+  document.getElementById('appPage').style.display = 'none';
+  document.getElementById('clinicSelectorPage').style.display = 'none';
+  document.getElementById('loginPage').style.display = 'flex';
+  document.getElementById('loginId').value = '';
+  document.getElementById('loginPw').value = '';
   // 탭 초기화
-  document.querySelectorAll('.nav-tab').forEach(t=>t.style.display='');
-  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => { t.style.display = ''; t.classList.remove('active'); });
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelector('.nav-tab[onclick*="upload"]')?.classList.add('active');
   document.getElementById('page-upload')?.classList.add('active');
+  // Reset CARE LOG cache
+  const rb = document.getElementById('cl-route-btns');
+  if(rb){ rb.innerHTML = ''; delete rb.dataset.built; }
 }
 
 // ── NAV ──
@@ -994,6 +1223,8 @@ function deleteMonth(ym){
 }
 
 function clearAllStorage(){
+  // Defense-in-depth: button is also hidden via applyClinicConfig for non-super
+  if(!isSuper){ alert('이 작업은 슈퍼 어드민만 가능합니다.'); return; }
   const btn=document.getElementById('clearAllBtn');
   if(btn.dataset.confirm!=='1'){
     btn.textContent='정말 삭제?';
@@ -1020,6 +1251,21 @@ function clearAllStorage(){
 // ── CHART HELPERS ──
 let charts={};
 function mkChart(id,cfg){if(charts[id]){charts[id].destroy();delete charts[id];}const el=document.getElementById(id);if(!el)return;charts[id]=new Chart(el,cfg);}
+
+// 모든 차트 destroy + 모든 탭 empty 상태로 복귀 (치과 전환/로그아웃 시 데이터 누수 방지)
+function clearAllVisuals(){
+  Object.keys(charts).forEach(id => {
+    try{
+      if(charts[id]){ charts[id].destroy(); delete charts[id]; }
+    }catch(e){ console.warn('[clearAllVisuals] destroy failed for', id, e); delete charts[id]; }
+  });
+  ['monthly','quarterly','implant','route','yoy'].forEach(t => {
+    const e = document.getElementById(t+'-empty');
+    const c = document.getElementById(t+'-content');
+    if(e) e.style.display = '';
+    if(c) c.style.display = 'none';
+  });
+}
 const COLORS=['#2563eb','#16a34a','#d97706','#dc2626','#7c3aed','#0891b2','#c026d3','#ea580c'];
 const BS={x:{grid:{color:'rgba(0,0,0,0.04)'},ticks:{color:'#888',font:{size:11}}},y:{grid:{color:'rgba(0,0,0,0.04)'},ticks:{color:'#888',font:{size:11}}}};
 const BP={legend:{display:false}};
@@ -1030,7 +1276,12 @@ const fmtP=(a,b)=>b>0?(a/b*100).toFixed(1)+'%':'-';
 // ── REFRESH ALL ──
 function normalizeRoute(name){
   let r=name.normalize('NFC');
-  if(r.startsWith('제휴_')||r.startsWith('제휴-'))return '제휴';
+  const clinic=getActiveClinic();
+  if(clinic && clinic.routeMergeRules){
+    for(const rule of clinic.routeMergeRules){
+      if(rule.test(r)) return rule.replaceWith;
+    }
+  }
   // 괄호 포함 긴 경로명 정리
   r=r.replace(/\s*[\(（][^)）]*[\)）]/g,'').trim();
   return r;
@@ -1084,7 +1335,11 @@ let selMonth='all';
 
 function buildMonthly(){
   const allYMs=[...new Set([...Object.keys(db.revenue),...Object.keys(db.monthlyPat),...Object.keys(db.dailyPat)])].sort();
-  if(allYMs.length===0)return;
+  if(allYMs.length===0){
+    document.getElementById('monthly-empty').style.display='';
+    document.getElementById('monthly-content').style.display='none';
+    return;
+  }
   // 연도 선택이 없거나 해당 연도 데이터 없으면 최신 연도로
   const availYears=getAvailableYears();
   if(!availYears.includes(selYear))selYear=availYears[0];
@@ -1343,7 +1598,8 @@ function renderMonthly(){
 }
 
 function buildDowMatrix(yms){
-  const dowHours={1:7.5,2:7.5,3:7.5,4:11,5:7.5,6:4,0:4};
+  const clinic=getActiveClinic();
+  const dowHours=clinic?clinic.operatingHours:{1:7.5,2:7.5,3:7.5,4:11,5:7.5,6:4,0:4};
   const dowNames={1:'월',2:'화',3:'수',4:'목',5:'금',6:'토',0:'일'};
   const dowOrder=[1,2,3,4,5,6,0];
   const allYMs=[...new Set([...Object.keys(db.revenue),...Object.keys(db.dailyPat)])].sort();
@@ -2070,32 +2326,36 @@ function buildYoY(){
 // ══════════════════════════════════════
 // CLINIC LOG
 // ══════════════════════════════════════
-const CLL_KEY='dental_cliniclog_v1';
+function getCllKey(){ return 'dental_' + (activeClinicId || 'default') + '_cliniclog_v1'; }
 async function cllLoad(){
   try{
     const json=await gasPost({action:'loadlog',sheet:'cliniclog'});
-    if(json&&json.ok&&json.payload!=null){
+    if(json&&json.ok){
+      if(json.payload==null){
+        try{localStorage.removeItem(getCllKey());}catch(e){}
+        return [];
+      }
       let data=json.payload;
       while(typeof data==='string') data=JSON.parse(data);
       const arr=Array.isArray(data)?data:[];
-      try{localStorage.setItem(CLL_KEY,JSON.stringify(arr));}catch(e){}
+      try{localStorage.setItem(getCllKey(),JSON.stringify(arr));}catch(e){}
       return arr;
     }
-    const local=localStorage.getItem(CLL_KEY);
+    const local=localStorage.getItem(getCllKey());
     return local?JSON.parse(local):[];
   }catch(e){
-    try{const r=localStorage.getItem(CLL_KEY);return r?JSON.parse(r):[];}catch(e2){return[];}
+    try{const r=localStorage.getItem(getCllKey());return r?JSON.parse(r):[];}catch(e2){return[];}
   }
 }
 function cllLoadLocal(){
-  try{const r=localStorage.getItem(CLL_KEY);return r?JSON.parse(r):[];}catch(e){return[];}
+  try{const r=localStorage.getItem(getCllKey());return r?JSON.parse(r):[];}catch(e){return[];}
 }
 async function cllSave(logs){
   try{
-    try{localStorage.setItem(CLL_KEY,JSON.stringify(logs));}catch(e){}
+    try{localStorage.setItem(getCllKey(),JSON.stringify(logs));}catch(e){}
     await gasPost({action:'savelog',sheet:'cliniclog',payload:logs});
   }catch(e){
-    try{localStorage.setItem(CLL_KEY,JSON.stringify(logs));}catch(e2){alert('저장 실패');}
+    try{localStorage.setItem(getCllKey(),JSON.stringify(logs));}catch(e2){alert('저장 실패');}
   }
 }
 
@@ -2313,37 +2573,40 @@ function drawCllList(allLogs,kw){
 // ══════════════════════════════════════
 // CARE LOG
 // ══════════════════════════════════════
-const CL_KEY='dental_carelog_v1';
+function getClKey(){ return 'dental_' + (activeClinicId || 'default') + '_carelog_v1'; }
 async function clLoad(){
   try{
     const json=await gasPost({action:'loadlog',sheet:'carelog'});
-    if(json&&json.ok&&json.payload!=null){
+    if(json&&json.ok){
+      if(json.payload==null){
+        try{localStorage.removeItem(getClKey());}catch(e){}
+        return [];
+      }
       let data=json.payload;
       while(typeof data==='string') data=JSON.parse(data);
       const arr=Array.isArray(data)?data:[];
-      try{localStorage.setItem(CL_KEY,JSON.stringify(arr));}catch(e){}
+      try{localStorage.setItem(getClKey(),JSON.stringify(arr));}catch(e){}
       return arr;
     }
-    const local=localStorage.getItem(CL_KEY);
+    const local=localStorage.getItem(getClKey());
     return local?JSON.parse(local):[];
   }catch(e){
-    try{const r=localStorage.getItem(CL_KEY);return r?JSON.parse(r):[];}catch(e2){return[];}
+    try{const r=localStorage.getItem(getClKey());return r?JSON.parse(r):[];}catch(e2){return[];}
   }
 }
 function clLoadLocal(){
-  try{const r=localStorage.getItem(CL_KEY);return r?JSON.parse(r):[];}catch(e){return[];}
+  try{const r=localStorage.getItem(getClKey());return r?JSON.parse(r):[];}catch(e){return[];}
 }
 async function clSave(logs){
   try{
-    try{localStorage.setItem(CL_KEY,JSON.stringify(logs));}catch(e){}
+    try{localStorage.setItem(getClKey(),JSON.stringify(logs));}catch(e){}
     await gasPost({action:'savelog',sheet:'carelog',payload:logs});
   }catch(e){
-    try{localStorage.setItem(CL_KEY,JSON.stringify(logs));}catch(e2){alert('저장 실패');}
+    try{localStorage.setItem(getClKey(),JSON.stringify(logs));}catch(e2){alert('저장 실패');}
   }
 }
 
-const CL_STAFF=['김경주','양윤주','최진희'];
-const CL_ROUTES_DEFAULT=['인터넷검색','블로그','SNS','유튜브','지인소개','제휴','재진','기타'];
+// CL_STAFF / CL_ROUTES_DEFAULT removed — now read from getActiveClinic().careLogStaff / careLogRoutes
 let clSelections={staff:null,route:null};
 
 function clSelect(btn){
@@ -2355,11 +2618,12 @@ function clSelect(btn){
 }
 
 function buildCareLog(){
-  // 유입경로 버튼 동적 생성 (최초 1회)
+  // 유입경로 버튼 동적 생성 (치과 전환 대응 위해 매번 재빌드)
   const rb=document.getElementById('cl-route-btns');
-  if(rb&&!rb.dataset.built){
-    rb.dataset.built='1';
-    let routes=CL_ROUTES_DEFAULT;
+  if(rb){
+    rb.innerHTML='';
+    const clinic=getActiveClinic();
+    let routes=clinic && clinic.careLogRoutes ? clinic.careLogRoutes.slice() : [];
     if(db&&db.route){
       const merged={};
       Object.values(db.route).forEach(rows=>rows&&rows.forEach(d=>{

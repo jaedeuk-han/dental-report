@@ -596,6 +596,20 @@ const CLINICS = {
     careLogStaff: [],
     careLogRoutes: [],
   },
+  kplant: {
+    id: 'kplant',
+    name: '평택 케이플란트치과',
+    shortName: '평택 케이플란트',
+    pageTitle: 'K-Plant Report',
+    storeKey: 'dental_kplant_v2',
+    backend: { type: 'gas', url: 'https://script.google.com/macros/s/AKfycbzb8T8gOdsuAdlXLE0uLwJSQ09WcQBE2lVT03TbmQoVa3AafPggGUm9oSzPX0yK8VpkYg/exec' },
+    operatingHours: { 0: 4, 1: 8, 2: 8, 3: 8, 4: 10, 5: 8, 6: 4 },
+    operatingHoursLabel: '월·화·수·금 8h, 목 10h, 토·일 4h (점심 제외)',
+    routeMergeRules: [],
+    enabledTabs: { upload:true, monthly:true, quarterly:true, implant:true, route:true, yoy:true, cliniclog:false, carelog:false },
+    careLogStaff: [],
+    careLogRoutes: [],
+  },
 };
 
 // =====================================================
@@ -616,6 +630,9 @@ const CLINIC_ACCOUNTS = {
   },
   seoulclassic: {
     'admin1': { pw:'admin1', role:'admin', name:'관리자' }
+  },
+  kplant: {
+    'kplant': { pw:'kplant', role:'viewer', name:'케이플란트' }
   }
 };
 // role:

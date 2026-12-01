@@ -598,6 +598,7 @@ const CLINICS = {
   },
   kplant: {
     id: 'kplant',
+    implantGroups: ['OSSTEM','덴티움','SIC'],
     name: '평택 케이플란트치과',
     shortName: '평택 케이플란트',
     pageTitle: 'K-Plant Report',
@@ -1119,7 +1120,10 @@ function mergeImplant(sheets,months){
     if(!name||name==='합계'||name==='픽스처')return;
     const s=toN(r[1]),g=toN(r[2]);if(s===0&&g===0)return;
     let b='OSSTEM 기타';
-    if(name.includes('OSSTEM')&&name.includes('BA'))b='OSSTEM BA';
+    if(name.includes('Dentium')||name.includes('덴티움'))b='덴티움 SuperLine';
+    else if(/(^|[^A-Za-z])SIC([^A-Za-z]|$)/.test(name))b='SIC';
+    else if(name.includes('TSIII')&&!name.includes('OSSTEM'))b=name.includes('BA')?'OSSTEM BA':'OSSTEM 기타';
+    else if(name.includes('OSSTEM')&&name.includes('BA'))b='OSSTEM BA';
     else if(name.includes('OSSTEM')&&name.includes('SOI'))b='OSSTEM SOI';
     else if(name.includes('OSSTEM')&&name.includes('CA'))b='OSSTEM CA';
     else if(name.includes('디오')&&name.includes('UFⅢ'))b='디오 UFⅢ';
@@ -1831,19 +1835,19 @@ function buildImplant(){
     <div class="metric-card"><div class="metric-label">총 픽스처</div><div class="metric-value">${tot개수.toLocaleString()}개</div><div class="metric-sub">건당 평균 ${tot수술>0?(tot개수/tot수술).toFixed(2):'-'}개</div></div>`;
 
   // 브랜드 대형 카드
-  document.getElementById('implant-brand-cards').innerHTML=`
-    <div style="background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:12px;padding:20px">
-      <div style="font-size:12px;font-weight:600;color:#2563eb;margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em">오스템 OSSTEM</div>
-      <div style="font-size:32px;font-weight:700;color:#1e40af;margin-bottom:4px">${osstem.개수}개</div>
-      <div style="font-size:14px;color:#2563eb;font-weight:500;margin-bottom:8px">${osstemPct}% 점유</div>
-      <div style="font-size:12px;color:#3b82f6">수술 ${osstem.수술}건 · 건당 ${osstem.수술>0?(osstem.개수/osstem.수술).toFixed(2):'-'}개</div>
-    </div>
-    <div style="background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:20px">
-      <div style="font-size:12px;font-weight:600;color:#16a34a;margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em">디오 DIO</div>
-      <div style="font-size:32px;font-weight:700;color:#15803d;margin-bottom:4px">${dio.개수}개</div>
-      <div style="font-size:14px;color:#16a34a;font-weight:500;margin-bottom:8px">${dioPct}% 점유</div>
-      <div style="font-size:12px;color:#22c55e">수술 ${dio.수술}건 · 건당 ${dio.수술>0?(dio.개수/dio.수술).toFixed(2):'-'}개</div>
-    </div>`;
+  const _cl=getActiveClinic();
+  const _groups=(_cl&&_cl.implantGroups)||['OSSTEM','디오'];
+  const _gLabel={'OSSTEM':'오스템 OSSTEM','디오':'디오 DIO','덴티움':'덴티움 Dentium','SIC':'SIC'};
+  const _gCol=[['#eff6ff','#bfdbfe','#2563eb','#1e40af','#3b82f6'],['#f0fdf4','#bbf7d0','#16a34a','#15803d','#22c55e'],['#fff7ed','#fed7aa','#ea580c','#c2410c','#f97316']];
+  const _gSum=function(g){const x={수술:0,개수:0};Object.entries(brands).forEach(function(e){if(e[0].startsWith(g)||(g==='OSSTEM'&&e[0].includes('오스템'))){x.수술+=e[1].수술;x.개수+=e[1].개수;}});return x;};
+  const _bc=document.getElementById('implant-brand-cards');
+  _bc.style.gridTemplateColumns='repeat('+_groups.length+',1fr)';
+  _bc.innerHTML=_groups.map(function(g,i){const x=_gSum(g),c=_gCol[i%3],p=tot개수>0?(x.개수/tot개수*100).toFixed(1):0;
+    return '<div style="background:'+c[0]+';border:1.5px solid '+c[1]+';border-radius:12px;padding:20px">'
+    +'<div style="font-size:12px;font-weight:600;color:'+c[2]+';margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em">'+(_gLabel[g]||g)+'</div>'
+    +'<div style="font-size:32px;font-weight:700;color:'+c[3]+';margin-bottom:4px">'+x.개수+'개</div>'
+    +'<div style="font-size:14px;color:'+c[2]+';font-weight:500;margin-bottom:8px">'+p+'% 점유</div>'
+    +'<div style="font-size:12px;color:'+c[4]+'">수술 '+x.수술+'건 · 건당 '+(x.수술>0?(x.개수/x.수술).toFixed(2):'-')+'개</div></div>';}).join('');
 
   // 제품별 랭킹
   const allProducts=Object.entries(brands).sort((a,b)=>b[1].개수-a[1].개수);
@@ -1918,8 +1922,7 @@ function buildImplant(){
           <div style="font-size:20px;font-weight:700;color:var(--text-primary);margin-bottom:2px">${d.total수술}건</div>
           <div style="font-size:12px;color:var(--text-secondary);margin-bottom:6px">${d.total개수}개 픽스처</div>
           <div style="display:flex;gap:6px;font-size:11px">
-            <span style="background:#eff6ff;color:#2563eb;padding:2px 6px;border-radius:4px">오스템 ${osstemPct}%</span>
-            <span style="background:#f0fdf4;color:#16a34a;padding:2px 6px;border-radius:4px">디오 ${dioPct}%</span>
+            ${_mGroupBadges(d)}
           </div>
         </div>`;
       });
@@ -1934,6 +1937,7 @@ function buildImplant(){
 // ══════════════════════════════════════
 // ROUTE
 // ══════════════════════════════════════
+function _mGroupBadges(d){const cl=getActiveClinic();const gs=(cl&&cl.implantGroups)||['OSSTEM','디오'];const lab={'OSSTEM':'오스템','디오':'디오','덴티움':'덴티움','SIC':'SIC'};const col=[['#eff6ff','#2563eb'],['#f0fdf4','#16a34a'],['#fff7ed','#ea580c']];return gs.map(function(g,i){const n=Object.entries(d.brands).filter(function(e){return e[0].startsWith(g)}).reduce(function(a,e){return a+e[1].개수},0);const p=d.total개수>0?(n/d.total개수*100).toFixed(0):0;return '<span style="background:'+col[i%3][0]+';color:'+col[i%3][1]+';padding:2px 6px;border-radius:4px">'+(lab[g]||g)+' '+p+'%</span>';}).join('');}
 let selRoute='all';
 function buildRoute(){
   const allKeys=Object.keys(db.route).sort().filter(k=>k.startsWith(selYear)||k.includes(selYear));
